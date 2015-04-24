@@ -1,10 +1,10 @@
 It's not hard to migrate from node_redis to ioredis since ioredis is compatible with node_redis for most APIs. However there are some exceptions:
 
-1. constructor. node_redis use `var client = redis.createClient()` to create a new RedisClient instance, while ioredis prefer to `var redis = new Redis()`. For compatibility, ioredis supports `var redis = Redis.createClient()` as well.
+* constructor. node_redis use `var client = redis.createClient()` to create a new RedisClient instance, while ioredis prefer to `var redis = new Redis()`. For compatibility, ioredis supports `var redis = Redis.createClient()` as well.
 
-2. The options passed to the constructor are different. See [API#new_Redis](https://github.com/luin/ioredis/blob/master/API.md#new_Redis).
+* The options passed to the constructor are different. See [API#new_Redis](https://github.com/luin/ioredis/blob/master/API.md#new_Redis).
 
-3. ioredis considers `null`/`undefined` as empty strings, while node_redis will convert them to `"null"`/`"undefined"`. For instance:
+* ioredis considers `null`/`undefined` as empty strings, while node_redis will convert them to `"null"`/`"undefined"`. For instance:
 
 ```javascript
 // node_redis
@@ -21,7 +21,7 @@ redis.get('foo', function(_, res) {
 
 ```
 
-4. Transaction. The result of transaction in node_redis and ioredis are different, for instance:
+* Transaction. The result of transaction in node_redis and ioredis are different, for instance:
 
 ```javascript
 // node_redis
