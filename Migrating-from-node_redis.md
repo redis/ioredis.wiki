@@ -61,6 +61,3 @@ redis.multi().set('foo', 'bar').lpush('foo', 1).exec(function (err, res) {
 });
 
 ```
-
-
-The only differences between ioredis and redis in terms of API are constructor and transaction, so it's not hard to migrate your code from redis to ioredis. However if you are using a third-party library that replies on redis(e.g. express-session, connect-redis), I don't think it's necessary to touch them since you can use ioredis and redis together in your code.
