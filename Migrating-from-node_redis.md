@@ -61,3 +61,21 @@ redis.multi().set('foo', 'bar').lpush('foo', 1).exec(function (err, res) {
 });
 
 ```
+
+* Pub/Sub. When you subscribe multiple channels in node_redis, only the first response is included in the callback. For instance:
+
+```javascript
+client.subscribe('foo', 'bar', function (err, channel) {
+  // channel is 'foo'
+  // `bar` isn't subscribed now
+});
+```
+
+However, in ioredis, callback function will be invoked only when all the channels are subscribed, and the result is the channel count that the client is subscribed:
+
+```javascript
+redis.subscribe('foo', 'bar', function (err, count) {
+  // count is 2
+  // both `foo` and `bar` are subscribed now
+});
+```
