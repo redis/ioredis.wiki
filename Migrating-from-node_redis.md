@@ -6,76 +6,73 @@ It's not hard to migrate from node_redis to ioredis since ioredis is compatible 
 
 * ioredis considers `null`/`undefined` as empty strings, while node_redis will convert them to `"null"`/`"undefined"`. For instance:
 
-```javascript
-// node_redis
-client.set('foo', null);
-client.get('foo', function(_, res) {
-  console.log(typeof res, res); // "string", "null"
-});
+  ```javascript
+  // node_redis
+  client.set('foo', null);
+  client.get('foo', function(_, res) {
+    console.log(typeof res, res); // "string", "null"
+  });
 
-// ioredis
-redis.set('foo', null);
-redis.get('foo', function(_, res) {
-  console.log(typeof res, res); // "string", ""
-});
-
-```
+  // ioredis
+  redis.set('foo', null);
+  redis.get('foo', function(_, res) {
+    console.log(typeof res, res); // "string", ""
+  });
+  ```
 
 * Transaction. The result of transaction in node_redis and ioredis are different, for instance:
 
-```javascript
-// node_redis
-client.multi().set('foo').get('foo').exec(function (err, res) {
-  /* err is: 
-      [
-        [Error: Error: ERR wrong number of arguments for 'set' command],
-        [Error: Error: EXECABORT Transaction discarded because of previous errors.]
-      ]
-     res is undefined
-  */
-});
+  ```javascript
+  // node_redis
+  client.multi().set('foo').get('foo').exec(function (err, res) {
+    /* err is: 
+        [
+          [Error: Error: ERR wrong number of arguments for 'set' command],
+          [Error: Error: EXECABORT Transaction discarded because of previous errors.]
+        ]
+       res is undefined
+    */
+  });
 
-// ioredis
-redis.multi().set('foo').get('foo').exec(function (err, res) {
-  /* err is: { [ReplyError: EXECABORT Transaction discarded because of previous errors.] }
-     res is undefined
-  */
-});
+  // ioredis
+  redis.multi().set('foo').get('foo').exec(function (err, res) {
+    /* err is: { [ReplyError: EXECABORT Transaction discarded because of previous errors.] }
+       res is undefined
+    */
+  });
 
+  // node_redis
+  client.multi().set('foo', 'bar').lpush('foo', 1).exec(function (err, res) {
+    /* err is: null
+       res is [ 'OK', 'WRONGTYPE Operation against a key holding the wrong kind of value' ]
+    */
+  });
 
-// node_redis
-client.multi().set('foo', 'bar').lpush('foo', 1).exec(function (err, res) {
-  /* err is: null
-     res is [ 'OK', 'WRONGTYPE Operation against a key holding the wrong kind of value' ]
-  */
-});
-
-// ioredis
-redis.multi().set('foo', 'bar').lpush('foo', 1).exec(function (err, res) {
-  /* err is: null
-     res is [
-       [ null, 'OK' ],
-       [ { [ReplyError: WRONGTYPE Operation against a key holding the wrong kind of value] } ]
-     ]
-  */
-});
-
-```
+  // ioredis
+  redis.multi().set('foo', 'bar').lpush('foo', 1).exec(function (err, res) {
+    /* err is: null
+       res is [
+         [ null, 'OK' ],
+         [ { [ReplyError: WRONGTYPE Operation against a key holding the wrong kind of value] } ]
+       ]
+    */
+  });
+  ```
 
 * Pub/Sub. When you subscribe multiple channels in node_redis, only the first response is included in the callback. For instance:
 
-```javascript
-client.subscribe('foo', 'bar', function (err, channel) {
-  // channel is 'foo'
-  // `bar` isn't subscribed now
-});
-```
+  ```javascript
+  client.subscribe('foo', 'bar', function (err, channel) {
+    // channel is 'foo'
+    // `bar` isn't subscribed now
+  });
+  ```
 
-However, in ioredis, callback function will be invoked only when all the channels are subscribed, and the result is the channel count that the client is subscribed:
+  However, in ioredis, callback function will be invoked only when all the channels are subscribed, and the result is the channel count that the client is subscribed:
 
-```javascript
-redis.subscribe('foo', 'bar', function (err, count) {
-  // count is 2
-  // both `foo` and `bar` are subscribed now
-});
-```
+  ```javascript
+  redis.subscribe('foo', 'bar', function (err, count) {
+    // count is 2
+    // both `foo` and `bar` are subscribed now
+  });
+  ```
