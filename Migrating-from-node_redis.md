@@ -36,7 +36,16 @@ It's not hard to migrate from node_redis to ioredis since ioredis is compatible 
 
   // ioredis
   redis.multi().set('foo').get('foo').exec(function (err, res) {
-    /* err is: { [ReplyError: EXECABORT Transaction discarded because of previous errors.] }
+    /* err is:
+       { [ReplyError: EXECABORT Transaction discarded because of previous errors.]
+         name: 'ReplyError',
+         message: 'EXECABORT Transaction discarded because of previous errors.',
+         command: { name: 'exec', args: [] },
+         previousErrors:
+         [ { [ReplyError: ERR wrong number of arguments for 'set' command]
+           name: 'ReplyError',
+           message: 'ERR wrong number of arguments for \'set\' command',
+           command: [Object] } ] }
        res is undefined
     */
   });
