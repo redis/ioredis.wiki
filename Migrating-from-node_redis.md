@@ -2,7 +2,7 @@ It's not hard to migrate from node_redis to ioredis since ioredis is compatible 
 
 * constructor. node_redis use `var client = redis.createClient()` to create a new RedisClient instance, while ioredis prefer to `var redis = new Redis()`. For compatibility, ioredis supports `var redis = Redis.createClient()` as well.
 
-* The options passed to the constructor are different. See [API#new_Redis](https://github.com/luin/ioredis/blob/master/API.md#new_Redis).
+* The options passed to the constructor are different. See [API#new_Redis](https://github.com/luin/ioredis/blob/master/API.md#new-redisport-host-options).
 
 * ioredis considers `null`/`undefined` as empty strings, while node_redis will convert them to `"null"`/`"undefined"`. For instance:
 
