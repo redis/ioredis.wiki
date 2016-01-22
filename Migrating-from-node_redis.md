@@ -85,3 +85,17 @@ It's not hard to migrate from node_redis to ioredis since ioredis is compatible 
     // both `foo` and `bar` are subscribed now
   });
   ```
+
+* ioredis flattens the parameters of the commands, so the following are the same:
+
+  ```javascript
+  redis.sadd('set', [1, 3, 5, 7]);
+  redis.sadd('set', 1, 3, 5, 7);
+  ```
+
+  And so do the following two:
+
+  ```javascript
+  redis.get('key', []);
+  redis.get('key');
+  ```
