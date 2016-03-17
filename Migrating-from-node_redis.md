@@ -99,3 +99,5 @@ It's not hard to migrate from node_redis to ioredis since ioredis is compatible 
   redis.get('key', []);
   redis.get('key');
   ```
+
+* ioredis returns an empty object (`{}`) when `hgetall` a non-existed key while node_redis returns `null`.
