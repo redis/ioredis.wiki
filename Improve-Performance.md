@@ -28,4 +28,29 @@ ioredis supports two parsers, "hiredis" and "javascript".
 
 ## dropBufferSupport option
 
-ioredis gives every command a binary version (`getBuffer` for `get`) 
+ioredis gives every command a binary version (`getBuffer` for `get`) to let user deal with binary replies easier. When you are using the javascript parser, both non-binary methods and binary methods are efficient.
+
+However, if you are using the hiredis parser, it will cause more memory to pass buffers between the native module and your JavaScript code, which is not GC friendly.
+
+So ioredis support `dropBufferSupport` option since v2.0.0. By default it's disabled. When it's enabled, ioredis will force the parser to return strings instead of buffers. However, that means all binary methods will not work anymore. You will get an error when using them:
+
+```javascript
+var redis = new Redis({ dropBufferSupport: true });
+redis.getBuffer('foo', function (err) {
+  // err will be "*Buffer methods are not available..."
+});
+```
+
+If you are using the hiredis parser, it's highly recommended to enable this option. Create another instance with `dropBufferSupport` disabled for other commands that you want to return binary instead of string:
+
+```javascript
+var redis = new Redis({ dropBufferSupport: true });
+var redisBinary = new Redis();
+redis.get('foo', function (err, res) {
+  // `res` is a string
+});
+redisBinary.getBuffer('foo', function (err, res) {
+  // `res` is a buffer
+});
+
+``` 
