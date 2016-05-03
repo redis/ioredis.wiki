@@ -1,3 +1,31 @@
 ## Parser
+ioredis supports two parsers, "hiredis" and "javascript".
 
-## dropBufferSupport
+1. hiredis: [hiredis](https://github.com/redis/hiredis/issues/421) is a native C module that is used by redis-cli. It's very fast and stable. To use hiredis as the parser, install "hiredis" module in your project (`npm install hiredis`) and ioredis will use it by default.
+
+  However since it's a binary addons, it requires compilation which can fail if no c++ compiler is installed on the host system.
+  
+  What's more, hiredis has a [limitation](https://github.com/redis/hiredis/issues/421) on the depth (<= 7) of the replies, and a fatal error would be caused if the depth reaches the limitation. That should not be a problem for the Redis builtin commands, however if you are using lua scripts, you should pay attention to this limitation:
+
+  ```javascript
+  var redis = new Redis();
+  redis.defineCommand('nested', {
+    numberOfKeys: 0,
+    lua: 'return {{{{{{{{{'nested array'}}}}}}}}}'
+  })
+  redis.nested() // causing a fatal error
+  ```
+
+  In this case, you may use the javascript parser to parse the nested lua replies.
+
+2. javascript: javascript parser is a built-in parser, so you don't need to install any dependencies to use it. It'll be used if hiredis module is not installed or it's specified explicitly:
+
+  ```javascript
+  var redis = new Redis({ parser: 'javascript' });
+  ```
+
+  Thanks to the V8 engine, javascript parser is almost as fast as hiredis parser in many cases. However, when it comes to large replies, javascript parser will be very slow. It may block your application when fetching a list with two million members using `lrange` command which shouldn't be a problem for hiredis parser.
+
+## dropBufferSupport option
+
+ioredis gives every command a binary version (`getBuffer` for `get`) 
