@@ -11,7 +11,7 @@ ioredis supports two parsers, "hiredis" and "javascript".
   var redis = new Redis();
   redis.defineCommand('nested', {
     numberOfKeys: 0,
-    lua: 'return {{{{{{{{{'nested array'}}}}}}}}}'
+    lua: 'return {{{{{{{{{"nested array"}}}}}}}}}'
   })
   redis.nested() // causing a fatal error
   ```
@@ -52,5 +52,20 @@ redis.get('foo', function (err, res) {
 redisBinary.getBuffer('foo', function (err, res) {
   // `res` is a buffer
 });
+```
 
+Here's a benchmark result:
+
+```
+                      SET foo bar
+         125,576 op/s » javascript parser + dropBufferSupport: true
+         111,583 op/s » javascript parser
+         127,742 op/s » hiredis parser + dropBufferSupport: true
+         105,298 op/s » hiredis parser
+
+                      LRANGE foo 0 99
+          15,064 op/s » javascript parser + dropBufferSupport: true
+           9,620 op/s » javascript parser
+          30,487 op/s » hiredis parser + dropBufferSupport: true
+           6,801 op/s » hiredis parser
 ``` 
