@@ -58,14 +58,16 @@ Here's a benchmark result:
 
 ```
                       SET foo bar
-         125,576 op/s » javascript parser + dropBufferSupport: true
-         111,583 op/s » javascript parser
-         127,742 op/s » hiredis parser + dropBufferSupport: true
-         105,298 op/s » hiredis parser
+         104,224 op/s » javascript parser + dropBufferSupport: true
+         109,902 op/s » javascript parser
+         112,765 op/s » hiredis parser + dropBufferSupport: true
+          90,053 op/s » hiredis parser
 
                       LRANGE foo 0 99
-          15,064 op/s » javascript parser + dropBufferSupport: true
-           9,620 op/s » javascript parser
-          30,487 op/s » hiredis parser + dropBufferSupport: true
-           6,801 op/s » hiredis parser
+          17,649 op/s » javascript parser + dropBufferSupport: true
+          12,615 op/s » javascript parser
+          29,876 op/s » hiredis parser + dropBufferSupport: true
+           6,637 op/s » hiredis parser
 ``` 
+
+You can run `npm run bench` to get the result yourself.
