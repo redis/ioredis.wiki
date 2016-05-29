@@ -10,7 +10,7 @@ v2:
 redis.on('error', function () {});
 ```
 
-### Reply transformers is supported inside transactions.
+### Reply transformers will be applied for transactions.
 
 v1:
 ```javascript
