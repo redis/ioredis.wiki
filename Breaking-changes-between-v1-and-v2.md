@@ -48,3 +48,4 @@ redis.multi().set('foo', 'bar').getBuffer('foo').execBuffer(console.log); // dep
 1. `Cluster#masterNodes` and `Cluster#nodes` is removed. Use `Cluster#nodes('masters')` and `Cluster#nodes('all')` instead.
 2. `Cluster#to()` is removed. Use `Promise.all(Cluster#nodes().map(function (node) {}))` instead.
 3. Option `readOnly` is removed. Check out `scaleReads` option.
+4. Per-instance config passed to each `Redis` instance should be specified with the `redisOptions` property of the cluster option.
