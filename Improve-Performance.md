@@ -28,6 +28,8 @@ ioredis supports two parsers, "hiredis" and "javascript".
 
 ## dropBufferSupport option
 
+**Update** ioredis v3 uses a faster JavaScript parser and drop the support of hiredis, so you don't need to set this option if you're using v3. 😆 
+
 ioredis gives every command a binary version (`getBuffer` for `get`) to let user deal with binary replies easier. When you are using the javascript parser, both non-binary methods and binary methods are efficient.
 
 However, if you are using the hiredis parser, it will cause more memory to pass buffers between the native module and your JavaScript code, which is not GC friendly.
