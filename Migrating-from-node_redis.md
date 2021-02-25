@@ -1,6 +1,6 @@
-It's not hard to migrate from node_redis to ioredis since ioredis is compatible with node_redis for most APIs. However there are some exceptions:
+It should be straightforward to migrate from node_redis to ioredis as most APIs are compatible, with some exceptions:
 
-* constructor. node_redis use `var client = redis.createClient()` to create a new RedisClient instance, while ioredis prefer to `var redis = new Redis()`. For compatibility, ioredis supports `var redis = Redis.createClient()` as well.
+* constructor. node_redis use `var client = redis.createClient()` to create a new RedisClient instance, whereas ioredis prefer to `var redis = new Redis()`. For reasons of compatibility, ioredis supports `var redis = Redis.createClient()` as well, but this syntax is deprecated.
 
 * The options passed to the constructor are different. See [API#new_Redis](https://github.com/luin/ioredis/blob/master/API.md#new-redisport-host-options).
 
