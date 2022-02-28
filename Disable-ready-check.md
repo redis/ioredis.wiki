@@ -11,9 +11,8 @@ emit "connect" event -> perform ready check -> emit "ready" event
 
 However, when the "INFO" command is not available, you can disable the ready check with `enableReadyCheck`:
 
-```
+```ts
 import Redis from 'ioredis';
-
 const redis = new Redis({ port: 6380, enableReadyCheck: false });
 ```
 
