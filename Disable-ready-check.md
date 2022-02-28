@@ -21,3 +21,7 @@ This way, ioredis won't perform the ready check. So the flow looks like:
 ```
 emit "connect" event -> emit "ready" event
 ```
+
+### NOPERM
+
+When you got this warning, it means the server disallows the current user to invoke the "INFO" command. You can either disable ready check at all or give the current user the permit for the "INFO" command: https://redis.io/topics/acl.
