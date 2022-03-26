@@ -27,6 +27,8 @@ This guide will provide you with a number of checklists to help you understand h
 
   There may be TypeScript errors after the upgrade due to the official declarations are not exactly the same as `@types/ioredis`. Those errors should be easy to catch and fix, and they don't affect actual compiled JavaScript code.
 
+  However, if your project is an npm library and exposes typings directly from ioredis, you may want to double-check whether new typings are compatible with the old ones.
+
   Some possible TypeScript errors you may encounter and how to solve them:
 
   ```ts
