@@ -27,17 +27,20 @@ This guide will provide you with a number of checklists to help you understand h
 
   There may be TypeScript errors after the upgrade due to the official declarations are not exactly the same as `@types/ioredis`. Those errors should be easy to catch and fix, and they don't affect actual compiled JavaScript code.
 
-  You also need to change the import statement from:
+  Some possible TypeScript errors you may encounter and how to solve them:
 
-  ```typescript
+  ```ts
+  // Case 1: import
   import * as Redis from 'ioredis'
-  ```
+  // Should be `import Redis from 'ioredis'`
 
-  to:
-
-  ```typescript
-  import Redis from 'ioredis'
-  ```
+  // Case 2: lower-case tokens
+  redis.set('key', 'value', 'ex', 20)
+  // Should be `redis.set('key', 'value', 'EX', 20)`.
+  // Redis is case insensitive for the tokens (`EX`) but to avoid unnecessary
+  // function overloads, ioredis only provides declarations for upper-case tokens,
+  // although lower-case tokens still work if you ignore the TypeScript errors with
+  // `// @ts-ignore`.
 
 - [ ] **Username in Redis URI is supported.**
 
