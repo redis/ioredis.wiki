@@ -27,6 +27,18 @@ This guide will provide you with a number of checklists to help you understand h
 
   There may be TypeScript errors after the upgrade due to the official declarations are not exactly the same as `@types/ioredis`. Those errors should be easy to catch and fix, and they don't affect actual compiled JavaScript code.
 
+  You also need to change the import statement from:
+
+  ```typescript
+  import * as Redis from 'ioredis'
+  ```
+
+  to:
+
+  ```typescript
+  import Redis from 'ioredis'
+  ```
+
 - [ ] **Username in Redis URI is supported.**
 
   Before ACL is a thing in Redis, username is not supported by Redis. Because of that, before ioredis v5, the username part in a Redis URI is ignored by ioredis: `new Redis("redis://username:authpassword@127.0.0.1:6380/4")`. Considering developers may pass random usernames in the URI, ioredis required `allowUsernameInURI` to be present in the URI in order to recognise username: `new Redis("redis://username:authpassword@127.0.0.1:6380/4?allowUsernameInURI=true")`.
