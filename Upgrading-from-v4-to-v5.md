@@ -30,11 +30,18 @@ This guide will provide you with a number of checklists to help you understand h
   Some possible TypeScript errors you may encounter and how to solve them:
 
   ```ts
-  // Case 1: import
+  // Case 1: import Redis
   import * as Redis from 'ioredis'
   // Should be `import Redis from 'ioredis'`
 
-  // Case 2: lower-case tokens
+  // Case 2: Cluster typing
+  import Redis from 'ioredis'
+  const cluster: Redis.Cluster = new Redis.Cluster([30000]);
+  // Should be:
+  // import { Cluster } from 'ioredis'
+  // const cluster: Cluster = new Cluster([30000]);
+
+  // Case 3: lower-case tokens
   redis.set('key', 'value', 'ex', 20)
   // Should be `redis.set('key', 'value', 'EX', 20)`.
   // Redis is case insensitive for the tokens (`EX`) but to avoid unnecessary
