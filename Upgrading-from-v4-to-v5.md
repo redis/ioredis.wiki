@@ -15,7 +15,7 @@ This guide will provide you with a number of checklists to help you understand h
   Redis.Promise = require("bluebird");
   ```
 
-  However, native Promise is stable enough and has better performance than any other third-party Promise implementations, and Bluebird is deprecated, so in v5, ioredis always uses the native implementation. `Redis.Promise = require("bluebird")` will become a noop and you can remove it from your codebase.
+  However, native Promise is stable enough and generally has better performance than any other third-party Promise implementations. What's more, Bluebird is already officially deprecated, so in v5, ioredis always uses the native implementation. `Redis.Promise = require("bluebird")` is a noop and you can remove it from your codebase.
 
 - [ ] **(TypeScript projects only) Official declarations are provided.**
 
