@@ -1,5 +1,3 @@
-# Upgrading from v5 to v6
-
 ioredis v6 adopts RESP3 by default while keeping RESP2-compatible reply shapes.
 This guide provides a checklist of changes to review when upgrading from v5.
 
